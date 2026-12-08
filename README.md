@@ -15,12 +15,6 @@ The firmware assumes a 1 MHz CPU clock and an OLED at I²C address `0x3C`. The s
 
 The dealer draws until its total reaches 17 or higher. The dealer's hidden card and total are revealed at the end of the round. Press K4 to leave either Blackjack or the QR display.
 
-## Build and flash
-
-1. Open [`MiniGame.cproj`](MiniGame.cproj) in Microchip Studio with the ATtiny device pack installed.
-2. Build the project for the ATtiny85. The build generates `MiniGame.hex` in the selected configuration folder (`Debug` or `Release`).
-3. Flash the HEX file with an AVR ISP programmer. The firmware expects a 1 MHz CPU clock and the hardware RESET function to be enabled.
-
 ## Source files
 
 | File | Purpose |
