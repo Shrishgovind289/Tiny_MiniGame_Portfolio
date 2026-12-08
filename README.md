@@ -1,10 +1,13 @@
 # Tiny MiniGame Portfolio
 
-An ATtiny85 handheld project with a three-button menu and a 128 × 64 I²C OLED mounted in portrait orientation. Play Blackjack against the onboard dealer or display a QR code stored in program flash.
+Tiny MiniGame Portfolio is a handheld game project built around an ATtiny85 and a 128 × 64 I²C OLED. The screen is mounted in portrait orientation, and three buttons handle navigation and gameplay. A fourth button resets the device to the main menu.
 
-## Hardware and controls
+## On the handheld
 
-The firmware assumes a 1 MHz CPU clock and an OLED at I²C address `0x3C`. The software I²C bus uses PB0 for SDA and PB3 for SCL. Connect the three input switches between their pins and ground. The firmware enables the internal pull-ups.
+- **Play Blackjack.** Hit or stand against the onboard dealer and choose whether to count an ace as 1 or 11. The dealer draws while its total is below 17. Its hidden card and final total appear when the round ends.
+- **Display QR.** Open a preset QR code stored in the ATtiny85’s program memory. Press K4 to return to the menu from either mode.
+
+## Controls
 
 | Control | ATtiny85 signal | Menu | Blackjack |
 | --- | --- | --- | --- |
@@ -13,7 +16,11 @@ The firmware assumes a 1 MHz CPU clock and an OLED at I²C address `0x3C`. The s
 | K3 | PB4 | Open the selected item | Start another round after the result |
 | K4 | RESET (PB5) | Restart the device | Return to the main menu |
 
-The dealer draws until its total reaches 17 or higher. The dealer's hidden card and total are revealed at the end of the round. Press K4 to leave either Blackjack or the QR display.
+## Hardware
+
+The firmware expects a 1 MHz CPU clock. The OLED uses I²C address `0x3C`, with SDA on PB0 and SCL on PB3. K1, K2, and K3 connect their input pins to ground when pressed. The firmware provides internal pull-ups and debounces each press.
+
+Text and card symbols are stored in program memory and drawn directly to the OLED in portrait orientation.
 
 ## Source files
 
@@ -23,11 +30,3 @@ The dealer draws until its total reaches 17 or higher. The dealer's hidden card 
 | [`Blackjack.c`](Blackjack.c) | Deck, hand scoring, and round logic |
 | [`I2C_OLED.c`](I2C_OLED.c) | Software I²C and OLED driver |
 | [`QR_Code.c`](QR_Code.c) | Flash-stored QR bitmap and display routine |
-| [`BlackJack_Test.c`](BlackJack_Test.c) | Standalone console Blackjack prototype with its own game logic |
-
-To try the console prototype on a computer with GCC, build it separately from the firmware.
-
-```sh
-gcc -std=c99 -Wall -Wextra BlackJack_Test.c -o blackjack-console
-./blackjack-console
-```
