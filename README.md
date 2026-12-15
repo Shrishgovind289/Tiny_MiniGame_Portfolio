@@ -1,4 +1,6 @@
-# Tiny MiniGame Portfolio
+# Tiny MiniGame Portfolio 
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Tiny MiniGame Portfolio is a handheld game project built around an ATtiny85 and a 128 × 64 I²C OLED. The screen is mounted in portrait orientation, and three buttons handle navigation and gameplay. A fourth button resets the device to the main menu.
 
@@ -21,6 +23,16 @@ Tiny MiniGame Portfolio is a handheld game project built around an ATtiny85 and 
 The firmware expects a 1 MHz CPU clock. The OLED uses I²C address `0x3C`, with SDA on PB0 and SCL on PB3. K1, K2, and K3 connect their input pins to ground when pressed. The firmware provides internal pull-ups and debounces each press.
 
 Text and card symbols are stored in program memory and drawn directly to the OLED in portrait orientation.
+
+## License
+
+The firmware and associated software documentation
+are licensed under the MIT License.
+
+Hardware schematics and PCB designs are not covered
+by this license.
+
+See [LICENSE](LICENSE) for details.
 
 ## Source files
 
